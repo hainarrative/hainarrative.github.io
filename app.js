@@ -197,20 +197,25 @@ function overview(){
  return `<div class="container overview">
  <header class="page-header">
   <h1>${t('overview')}</h1>
-  <p>This website accompanies a review of ${data.papers.length} papers on how people write stories with AI. It brings together the papers and their coding records so readers can explore how writers develop characters, shape plots, and revise text across fiction, screenwriting, and interactive storytelling.</p>
+  <p>This website accompanies a systematic literature review of ${data.papers.length} papers on human–AI co-creation in text-based narrative authoring, covering fiction writing, screenwriting, and interactive storytelling.</p>
+  <p>It provides interactive access to the coding data underlying the review, allowing readers to examine how AI supports narrative construction, how creators interact with AI and exercise authorial control, and how these approaches have been evaluated. Readers can explore patterns across studies and trace the findings presented in the review back to individual publications and their coding records.</p>
  </header>
- <div class="question-grid">
-  <section class="question">
-   <h3>${t('corpus')}</h3>
-   <p>Find papers by title, author, year, or code. Open a paper to see the creative problems, authoring activities, and findings recorded for it.</p>
+ <div class="overview-guide">
+  <section>
+   <h2>${t('corpus')}</h2>
+   <p>Find papers by title, author, year, or code. Open a paper to explore its individual coding records.</p>
   </section>
-  <section class="question">
-   <h3>${t('matrix')} and codebook</h3>
-   <p>Compare papers across ${groups.length} coding dimensions. Select codes to find combinations, such as character development during revision. The codebook explains how each code was applied.</p>
+  <section>
+   <h2>${t('matrix')}</h2>
+   <p>Compare papers across ${groups.length} coding dimensions and see which codes occur together in the same authoring activity.</p>
   </section>
-  <section class="question">
-   <h3>${t('space')}</h3>
-   <p>Explore how often each code appears across papers and individual records. Select a code to see the papers behind the counts.</p>
+  <section>
+   <h2>${t('space')}</h2>
+   <p>Explore how often each code appears across papers and individual records. Select a code to see the related papers.</p>
+  </section>
+  <section>
+   <h2>${t('codebook')}</h2>
+   <p>Look up code definitions, inclusion and exclusion criteria, and examples of how each code was applied.</p>
   </section>
  </div>
  <section class="overview-counts"><h2>${t('unitsTitle')}</h2>
