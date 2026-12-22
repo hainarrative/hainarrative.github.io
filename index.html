@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="matrix.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+ <nav aria-label="Main navigation" id="navigation">
+  <a href="#overview" data-nav="overview">Overview</a><a href="#corpus" data-nav="corpus">Paper list</a><a href="#matrix" data-nav="matrix">Coding matrix</a><a href="#space" data-nav="space">Design space</a><a href="#codebook" data-nav="codebook">Codebook</a>
+ </nav>
+ <div class="header-actions"><button class="icon-button search-toggle" id="open-search" aria-label="Search papers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button class="icon-button menu" id="menu" aria-label="Toggle navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+</div></header>
+<main id="main" tabindex="-1"><div id="app"><p class="loading">Loading…</p></div></main>
+<footer><div class="footer-inner"><a href="#resources" id="resources-link">Sources &amp; data</a></div></footer>
+<div class="compare-tray" id="compare-tray" hidden></div>
+<dialog id="detail" aria-labelledby="detail-title"><div id="detail-content"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="matrix.js" defer></script>
+<script src="app.js" defer></script>
+</body></html>
