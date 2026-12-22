@@ -112,7 +112,7 @@
 /* Overview */
 .overview .page-header{padding-top:35px;padding-bottom:38px}
 .overview .page-header h1{margin:12px 0 20px;font-size:44px}
-.overview .page-header p{max-width:1060px;font:400 18px/1.62 var(--sans);color:#484b5c;text-wrap:pretty}
+.overview .page-header p{max-width:none;font:400 17px/1.72 var(--sans);color:var(--muted);text-wrap:pretty;letter-spacing:0.01em}
 .overview .page-header p+p{margin-top:14px}
 .overview-guide{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .overview-guide section{border-top:2px solid #a69acb;padding:18px 0 0}
