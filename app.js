@@ -6,7 +6,6 @@ const EN = {
   "codebook": "Codebook",
   "resources": "Sources & data",
   "coverage": "Papers per code · Each paper is counted once per code.",
-  "allPapers": "Browse all papers",
   "filters": "Filter papers",
   "reset": "Reset",
   "year": "Publication year",
@@ -101,7 +100,6 @@ const EN = {
   "basis": "Evidence basis",
   "recordFilter": "Showing coded records for",
   "viewAllRecords": "Show all records",
-  "questions": "Research questions",
   "papers": "Papers",
   "problems": "Creative problems",
   "workflows": "Authoring activities",
@@ -145,7 +143,6 @@ const questions = [
   "RQ2. Interaction and Authorial Control: How do creators articulate, steer, and revise narrative choices through interactions with AI, and what forms of authorial control or breakdown are reported?",
   "RQ3. Outcomes and Evaluation Evidence: How are narrative outcomes and authorial agency evaluated, and what benefits, limitations, and trade-offs are supported by existing evidence?"
 ];
-const intro = "In this review, we focus on human–AI co-creation in text-based narrative authoring, including fiction writing, screenwriting, and text-based interactive storytelling.";
 const units = "The coding process yielded 1,212 records, comprising 113 creative problems, 312 authoring activities, and 787 reported findings. Of the 787 findings, 12 described design propositions or anticipated benefits without corresponding empirical evidence. We excluded these records from the synthesis of evaluation outcomes, leaving 775 findings from 73 papers.";
 
 function question(i){
@@ -198,12 +195,28 @@ function bars(group,empirical,stats,unit){
 
 function overview(){
  return `<div class="container overview">
- <header class="page-header"><h1>${t('questions')}</h1><p lang="en">${h(intro)}</p></header>
- <div class="question-grid">${questions.map((_,i)=>`<article class="question">${question(i)}</article>`).join('')}</div>
+ <header class="page-header">
+  <h1>${t('overview')}</h1>
+  <p>This website accompanies a review of ${data.papers.length} papers on how people write stories with AI. It brings together the papers and their coding records so readers can explore how writers develop characters, shape plots, and revise text across fiction, screenwriting, and interactive storytelling.</p>
+ </header>
+ <div class="question-grid">
+  <section class="question">
+   <h3>${t('corpus')}</h3>
+   <p>Find papers by title, author, year, or code. Open a paper to see the creative problems, authoring activities, and findings recorded for it.</p>
+  </section>
+  <section class="question">
+   <h3>${t('matrix')} and codebook</h3>
+   <p>Compare papers across ${groups.length} coding dimensions. Select codes to find combinations, such as character development during revision. The codebook explains how each code was applied.</p>
+  </section>
+  <section class="question">
+   <h3>${t('space')}</h3>
+   <p>Explore how often each code appears across papers and individual records. Select a code to see the papers behind the counts.</p>
+  </section>
+ </div>
  <section class="overview-counts"><h2>${t('unitsTitle')}</h2>
  <div class="stats"><a class="stat" href="#corpus" data-action="all-papers"><strong>${data.papers.length}</strong><span>${t('papers')}</span></a>
  ${unitInfo.map(u=>`<a class="stat" href="#space?unit=${u.key}"><strong>${number(data.totals[u.kind])}</strong><span>${t(u.key)}</span></a>`).join('')}</div>
- <div class="actions"><a class="button" href="#matrix">${t('matrixEntry')}</a><a class="button secondary" data-action="all-papers" href="#corpus">${t('allPapers')}</a></div></section></div>`;
+ </section></div>`;
 }
 function filtered(){let ps=data.papers.filter(p=>{if(state.empirical&&!p.records.some(empiricalRecord))return false;if(state.q&&!`${p.title||''} ${p.authors||''} ${p.abstract||''} ${p.id}`.toLowerCase().includes(state.q.toLowerCase()))return false;if(state.year&&String(p.year)!==state.year)return false;return Object.entries(state.filters).every(([g,s])=>!s.size||codesFor(p,g,state.empirical).some(c=>s.has(c)))});ps.sort((a,b)=>state.sort==='title'?title(a).localeCompare(title(b)):state.sort==='id'?a.id.localeCompare(b.id):state.sort==='oldest'?(a.year||9999)-(b.year||9999):(b.year||0)-(a.year||0));return ps}
 function filterUI(){const filterGroups=groups;const totals=Object.fromEntries(filterGroups.map(g=>[g,state.empirical?data.papers.filter(p=>p.records.some(empiricalRecord)).reduce((acc,p)=>{for(const c of codesFor(p,g,true))acc[c]=(acc[c]||0)+1;return acc},{}):data.counts[g]]));return `<aside class="filters" aria-label="${t('filters')}"><div class="filter-top"><h2>${t('filters')}</h2><button class="clear" data-action="reset">${t('reset')}</button></div><div class="filter-set"><label for="year" style="font-size:13px;font-weight:600;display:block;margin-bottom:9px">${t('year')}</label><select id="year" data-change="year"><option value="">${t('allYears')}</option>${[...new Set(data.papers.map(p=>p.year).filter(Boolean))].sort((a,b)=>b-a).map(y=>`<option ${state.year===String(y)?'selected':''}>${y}</option>`).join('')}</select></div>${filterGroups.map((g,i)=>`<details class="filter-set" ${i===0||state.filters[g]?.size?'open':''}><summary>${t(g)}</summary>${available(g).filter(c=>!state.empirical||c!=='EB5').map(c=>`<label class="check"><input type="checkbox" data-change="filter" data-group="${g}" value="${c}" ${state.filters[g]?.has(c)?'checked':''}><span>${h(label(c))}</span><span class="count">${totals[g][c]||0}</span></label>`).join('')}</details>`).join('')}</aside>`}
